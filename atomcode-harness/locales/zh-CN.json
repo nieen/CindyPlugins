@@ -1,0 +1,5 @@
+{
+  "name": "AtomCode",
+  "description": "用本机安装的 AtomCode CLI 作为 Cindy 任务执行引擎，消耗 AtomCode 自己的账号与额度。",
+  "whenToUse": "用户希望用本机 AtomCode CLI 运行 Cindy 任务，或在模型选择器里指定 AtomCode 引擎、AtomCode 的模型与额度时"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "AtomCode",
+  "description": "Use the AtomCode CLI installed on this computer as a Cindy task engine, consuming AtomCode's own account quota.",
+  "whenToUse": "When the user wants to run Cindy tasks with the local AtomCode CLI, or choose the AtomCode engine, models and quota in the model picker"
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 3,
+  "minCindyVersion": "0.1.206",
+  "id": "atomcode-harness",
+  "name": "AtomCode",
+  "version": "1.0.8",
+  "kind": "chip",
+  "entry": "main.js",
+  "launch": "resident",
+  "icon": "assets/icon.png",
+  "releaseNotes": "一轮任务结束后空闲 2 秒自动关闭 AtomCode 引擎进程，空闲期间开始新一轮会取消关闭；关闭后下一轮会恢复已保存的会话上下文。自测脚本增加空闲关闭与重启续接校验。",
+  "description": "用本机安装的 AtomCode CLI 作为 Cindy 任务执行引擎，消耗 AtomCode 自己的账号与额度。",
+  "whenToUse": "用户希望用本机 AtomCode CLI 运行 Cindy 任务、在模型选择器里指定 AtomCode 引擎或 AtomCode 的模型与额度时",
+  "readme": {
+    "en": "intro/en.md",
+    "zh-CN": "intro/zh-CN.md"
+  },
+  "locales": {
+    "en": "locales/en.json",
+    "zh-CN": "locales/zh-CN.json"
+  },
+  "node": {
+    "entry": "node/worker.cjs",
+    "protocol": "json-rpc-stdio",
+    "lifecycle": "on-demand",
+    "idleTimeoutSeconds": 120,
+    "entries": [
+      "node/atomcode-acp.cjs"
+    ]
+  },
+  "harnesses": [
+    {
+      "id": "atomcode",
+      "name": "AtomCode",
+      "description": "Run tasks with the AtomCode CLI installed on this computer, using AtomCode's own login and quota.",
+      "protocol": "acp",
+      "entry": "node/atomcode-acp.cjs",
+      "locales": {
+        "zh-CN": {
+          "name": "AtomCode",
+          "description": "用本机安装的 AtomCode CLI 运行任务，消耗 AtomCode 自己的账号与额度。"
+        },
+        "en": {
+          "name": "AtomCode",
+          "description": "Run tasks with the AtomCode CLI installed on this computer, using AtomCode's own login and quota."
+        }
+      }
+    }
+  ]
+}
